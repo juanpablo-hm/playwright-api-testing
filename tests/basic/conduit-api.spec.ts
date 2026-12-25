@@ -2,10 +2,10 @@ import { test, expect } from "@playwright/test";
 
 let authToken: string
 
-test.beforeAll('Run Before All', async ( {request} ) => {
-  
-console.log('This is executed before all tests')
- const tokenResponse = await request.post(
+test.beforeAll('Run Before All', async ({ request }) => {
+
+  console.log('This is executed before all tests')
+  const tokenResponse = await request.post(
     "https://conduit-api.bondaracademy.com/api/users/login",
     {
       data: {
@@ -18,10 +18,8 @@ console.log('This is executed before all tests')
   );
 
   const tokenResponseJSON = await tokenResponse.json();
-  authToken = 'Token ' + tokenResponseJSON.user.token;
-
-})
-
+  authToken = `Token ${tokenResponseJSON.user.token}`
+});
 
 test("GET Test Tags", async ({ request }) => {
   const tagsResponse = await request.get(
@@ -46,7 +44,7 @@ test("GET all Articles", async ({ request }) => {
 });
 
 test("Create and Delete Article", async ({ request }) => {
- 
+
   const newArticleResponse = await request.post(
     "https://conduit-api.bondaracademy.com/api/articles/",
     {
@@ -70,10 +68,10 @@ test("Create and Delete Article", async ({ request }) => {
 
   const articlesResponse = await request.get(
     "https://conduit-api.bondaracademy.com/api/articles?limit=10&offset=0", {
-      headers: {
-        Authorization: authToken
-      }
+    headers: {
+      Authorization: authToken
     }
+  }
   );
   const articlesResponseJSON = await articlesResponse.json();
   expect(articlesResponse.status()).toEqual(200)
@@ -116,29 +114,29 @@ test("Create, Update and Delete Article", async ({ request }) => {
 
   const updateArticleResponse = await request.put(`https://conduit-api.bondaracademy.com/api/articles/${slugId}`, {
     data: {
-        article: {
-          title: "Test New Article Modfied",
-          description: "Test New Modified Postman Description",
-          body: "Test psotman cool body",
-          tagList: []
-        }
-      },
-      headers: {
-        Authorization: authToken
+      article: {
+        title: "Test New Article Modfied",
+        description: "Test New Modified Postman Description",
+        body: "Test psotman cool body",
+        tagList: []
       }
+    },
+    headers: {
+      Authorization: authToken
+    }
   })
 
   const updateArticleResponseJSON = await updateArticleResponse.json()
   expect(updateArticleResponse.status()).toEqual(200)
   expect(updateArticleResponseJSON.article.title).toEqual('Test New Article Modfied')
-  const  newSlugId = updateArticleResponseJSON.article.slug
+  const newSlugId = updateArticleResponseJSON.article.slug
 
   const articlesResponse = await request.get(
     "https://conduit-api.bondaracademy.com/api/articles?limit=10&offset=0", {
-      headers: {
-        Authorization: authToken
-      }
+    headers: {
+      Authorization: authToken
     }
+  }
   );
   const articlesResponseJSON = await articlesResponse.json();
   expect(articlesResponse.status()).toEqual(200)

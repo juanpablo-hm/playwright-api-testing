@@ -59,5 +59,4 @@ export class RequestHandler {
         }
         return url.toString();
     }
-
 }
