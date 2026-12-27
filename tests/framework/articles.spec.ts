@@ -64,7 +64,7 @@ test('Create Update and Delete Article', async ({ api }) => {
         .body({ "article": { "title": "Modified TestPostman NEW API TWO", "description": "Test Postman Description", "body": "Test psotman cool body", "tagList": ["cool"] } })
         .putRequest(200)
     expect(updateArticleResponse.article.title).toEqual('Modified TestPostman NEW API TWO')
-    const newSlugId = updateArticleResponse.article.slug    
+    const newSlugId = updateArticleResponse.article.slug
 
     const articlesResponse = await api
         .path('/articles')
