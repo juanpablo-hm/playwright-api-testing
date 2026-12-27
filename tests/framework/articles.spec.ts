@@ -1,6 +1,5 @@
 import { test } from '../../utils/fixtures'
 import { expect } from '@playwright/test'
-import { APILogger } from '../../utils/logger'
 
 let authToken: string
 
