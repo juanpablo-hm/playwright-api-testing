@@ -6,5 +6,5 @@ test('GET Test Tags', async ({ api }) => {
         .path('/tags')
         .getRequest(200)
     expect(response.tags[0]).shouldEqual("Test")
-    expect(response.tags.length).toBeLessThanOrEqual(10)
+    expect(response.tags.length).shouldBeLessThanOrEqual(10)
 })
