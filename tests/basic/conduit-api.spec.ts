@@ -49,7 +49,7 @@ test("Create and Delete Article", async ({ request }) => {
         "article": {
           "title": "TestPostman TWO",
           "description": "Test Postman Description",
-          "body": "Test psotman cool body",
+          "body": "Test postman cool body",
           "tagList": ["cool"]
         }
       },
@@ -95,7 +95,7 @@ test("Create, Update and Delete Article", async ({ request }) => {
         "article": {
           "title": "Test New Article",
           "description": "Test New Postman Description",
-          "body": "Test psotman cool body",
+          "body": "Test postman cool body",
           "tagList": []
         }
       },
@@ -112,9 +112,9 @@ test("Create, Update and Delete Article", async ({ request }) => {
   const updateArticleResponse = await request.put(`https://conduit-api.bondaracademy.com/api/articles/${slugId}`, {
     data: {
       "article": {
-        "title": "Test New Article Modfied",
+        "title": "Test New Article Modified",
         "description": "Test New Modified Postman Description",
-        "body": "Test psotman cool body",
+        "body": "Test postman cool body",
         "tagList": []
       }
     },
@@ -125,7 +125,7 @@ test("Create, Update and Delete Article", async ({ request }) => {
 
   const updateArticleResponseJSON = await updateArticleResponse.json()
   expect(updateArticleResponse.status()).toEqual(200)
-  expect(updateArticleResponseJSON.article.title).toEqual('Test New Article Modfied')
+  expect(updateArticleResponseJSON.article.title).toEqual('Test New Article Modified')
   const newSlugId = updateArticleResponseJSON.article.slug
 
   const articlesResponse = await request.get(
@@ -137,7 +137,7 @@ test("Create, Update and Delete Article", async ({ request }) => {
   )
   const articlesResponseJSON = await articlesResponse.json()
   expect(articlesResponse.status()).toEqual(200)
-  expect(articlesResponseJSON.articles[0].title).toEqual('Test New Article Modfied')
+  expect(articlesResponseJSON.articles[0].title).toEqual('Test New Article Modified')
 
   const deleteArticleResponse = await request.delete(
     `https://conduit-api.bondaracademy.com/api/articles/${newSlugId}`, {

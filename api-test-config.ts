@@ -15,7 +15,7 @@ if (env == 'qa') {
 
 if (env == 'prod') {
     config.userEmail = 'jpqa@production.com',
-        config.userPassword = 'PianoProdction'
+        config.userPassword = 'PianoProduction'
 }
 
 export { config }

@@ -9,8 +9,8 @@ export class APILogger {
         this.recentLogs.push({ type: 'Request Details', data: logEntry })
     }
 
-    logResponse(satusCode: number, body?: any) {
-        const logEntry = { satusCode, body }
+    logResponse(statusCode: number, body?: any) {
+        const logEntry = { statusCode, body }
         this.recentLogs.push({ type: 'Response Details', data: logEntry })
     }
 

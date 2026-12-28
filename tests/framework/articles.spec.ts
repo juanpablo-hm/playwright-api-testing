@@ -24,7 +24,7 @@ test('Create and Delete Article', async ({ api }) => {
     const createArticleResponse = await api
         .path('/articles')
         .headers({ Authorization: authToken })
-        .body({ "article": { "title": "TestPostman TWO", "description": "Test Postman Description", "body": "Test psotman cool body", "tagList": ["cool"] } })
+        .body({ "article": { "title": "TestPostman TWO", "description": "Test Postman Description", "body": "Test postman cool body", "tagList": ["cool"] } })
         .postRequest(201)
     expect(createArticleResponse.article.title).shouldEqual('TestPostman TWO')
     const slugId = createArticleResponse.article.slug
@@ -53,7 +53,7 @@ test('Create Update and Delete Article', async ({ api }) => {
     const createArticleResponse = await api
         .path('/articles')
         .headers({ Authorization: authToken })
-        .body({ "article": { "title": "TestPostman NEW API TWO", "description": "Test Postman Description", "body": "Test psotman cool body", "tagList": ["cool"] } })
+        .body({ "article": { "title": "TestPostman NEW API TWO", "description": "Test Postman Description", "body": "Test postman cool body", "tagList": ["cool"] } })
         .postRequest(201)
     expect(createArticleResponse.article.title).shouldEqual('TestPostman NEW API TWO')
     const slugId = createArticleResponse.article.slug
@@ -61,7 +61,7 @@ test('Create Update and Delete Article', async ({ api }) => {
     const updateArticleResponse = await api
         .path(`/articles/${slugId}`)
         .headers({ Authorization: authToken })
-        .body({ "article": { "title": "Modified TestPostman NEW API TWO", "description": "Test Postman Description", "body": "Test psotman cool body", "tagList": ["cool"] } })
+        .body({ "article": { "title": "Modified TestPostman NEW API TWO", "description": "Test Postman Description", "body": "Test postman cool body", "tagList": ["cool"] } })
         .putRequest(200)
     expect(updateArticleResponse.article.title).shouldEqual('Modified TestPostman NEW API TWO')
     const newSlugId = updateArticleResponse.article.slug
